@@ -1,0 +1,30 @@
+- name: Create /containers folder
+  file:
+    path: /containers
+    state: directory
+    mode: '777'
+    recurse: yes
+- name: Create /containers/redis
+  file:
+    path: /containers/redis
+    state: directory
+    mode: '777'
+    recurse: yes
+- name: Create /containers/animalitos-api
+  file:
+    path: /containers/animalitos-api
+    state: directory
+    mode: '777'
+    recurse: yes
+- name: Create /containers/postgres
+  file:
+    path: /containers/postgres
+    state: directory
+    mode: '777'
+    recurse: yes
+- name: Create /containers/wireguard
+  file:
+    path: /containers/wireguard
+    state: directory
+    mode: '777'
+    recurse: yes

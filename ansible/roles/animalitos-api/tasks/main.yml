@@ -1,0 +1,41 @@
+- name: Pull API image from GHCR
+  community.docker.docker_image:
+    name: "{{ api_image }}"
+    source: pull
+    force_source: yes
+
+- name: Place docker-compose template
+  template:
+    src: docker-compose.yml.j2
+    dest: /containers/animalitos-api/docker-compose.yml
+
+- name: Place .env template
+  template:
+    src: .env.j2
+    dest: /containers/animalitos-api/.env
+
+- name: Start API container
+  community.docker.docker_compose_v2:
+    project_src: /containers/animalitos-api
+    state: present
+
+- name: Wait for PostgreSQL to be ready
+  command: docker exec PostgresSQL pg_isready -U postgres
+  register: pg_ready
+  retries: 15
+  delay: 5
+  until: pg_ready.rc == 0
+
+- name: Wait for API container to be ready
+  pause:
+    seconds: 5
+
+- name: Run database migrations
+  command: docker exec AnimalitosPetRadar npx typeorm migration:run -d dist/core/db/data.source.js
+  retries: 3
+  delay: 5
+  register: migration_result
+  until: migration_result.rc == 0
+
+- name: Restart API container after migrations
+  command: docker restart AnimalitosPetRadar

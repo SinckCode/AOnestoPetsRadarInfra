@@ -1,0 +1,14 @@
+- name: Crear carpeta de data
+  file:
+    path: /containers/redis/data
+    state: directory
+
+- name: Place Docker compose template
+  template:
+    src: docker-compose.yml.j2
+    dest: /containers/redis/docker-compose.yml
+
+- name: Start container
+  community.docker.docker_compose_v2:
+    project_src: /containers/redis
+    state: present

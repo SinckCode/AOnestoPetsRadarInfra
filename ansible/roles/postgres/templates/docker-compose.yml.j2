@@ -1,0 +1,18 @@
+services:
+  postgis:
+    image: postgis/postgis:16-master
+    container_name: PostgresSQL
+    restart: always
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    networks:
+      - {{ shared_docker_network }}
+    ports:
+      - 5432:5432
+    volumes:
+        - /mnt/pgdata/data:/var/lib/postgresql/data
+
+networks:
+    {{ shared_docker_network }}:
+        external: true

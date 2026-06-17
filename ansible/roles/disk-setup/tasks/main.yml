@@ -1,0 +1,31 @@
+- name: Check if data disk is formatted
+  command: blkid /dev/nvme0n2
+  register: blkid_result
+  ignore_errors: yes
+
+- name: Format data disk with ext4 (only if not formatted)
+  filesystem:
+    fstype: ext4
+    dev: /dev/nvme0n2
+  when: blkid_result.rc != 0
+
+- name: Create mount point
+  file:
+    path: /mnt/pgdata
+    state: directory
+    mode: '0755'
+
+- name: Mount data disk
+  mount:
+    path: /mnt/pgdata
+    src: /dev/nvme0n2
+    fstype: ext4
+    state: mounted
+    opts: defaults,nofail
+
+- name: Set permissions on mount point
+  file:
+    path: /mnt/pgdata
+    state: directory
+    mode: '0777'
+    recurse: yes

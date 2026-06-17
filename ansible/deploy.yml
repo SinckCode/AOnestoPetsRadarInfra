@@ -1,0 +1,13 @@
+- hosts: servers
+  become: true
+  vars_files:
+    - variables/secrets.yml
+    - variables/variables.yml
+  roles:
+    - folder
+    - docker-config
+    - disk-setup
+    - postgres
+    - redis
+    - animalitos-api
+    - wireguard

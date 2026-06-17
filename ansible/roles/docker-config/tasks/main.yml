@@ -1,0 +1,9 @@
+- name: Login to Github Docker Registry
+  community.docker.docker_login:
+    registry: "ghcr.io"
+    username: "{{ github_username }}"
+    password: "{{ github_password }}"
+- name: Create shared Docker network
+  community.docker.docker_network:
+    name: "{{ shared_docker_network }}"
+    driver: bridge

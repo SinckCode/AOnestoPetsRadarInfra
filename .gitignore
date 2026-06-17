@@ -1,0 +1,35 @@
+.claude/
+
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+terraform/keys/
+
+# Ansible secrets & generated files
+ansible/variables/secrets.yml
+ansible/inventory/hosts.ini
+
+# Node.js / API
+api/node_modules/
+api/dist/
+api/.env
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
